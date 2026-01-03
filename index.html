@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobSphere - Find Your Dream Job in India</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="data.js" defer></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Dream_Job India</div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#jobs">Jobs</a></li>
+                <li><a href="#companies">Companies</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-buttons" id="authButtons">
+                <a href="#" class="btn btn-outline" onclick="openModal('login')">Login</a>
+                <a href="#" class="btn btn-gradient" onclick="openModal('signup')">Sign Up</a>
+            </div>
+            <div class="user-profile" id="userProfile">
+                <div class="user-profile-trigger" onclick="toggleUserDropdown(event)">
+                    <div class="user-avatar">
+                        <img id="userAvatarImg" src="" alt="User" style="display:none">
+                        <span id="userAvatarText">U</span>
+                    </div>
+                    <span class="user-name-text" id="userNameNav"></span>
+                    <span style="font-size: 0.8rem;">▼</span>
+                </div>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="dropdown-header">
+                        <div class="dropdown-avatar">
+                            <img id="dropdownAvatarImg" src="" alt="User" style="display:none">
+                            <span id="dropdownAvatarText">U</span>
+                        </div>
+                        <div class="dropdown-user-info">
+                            <h4 id="userNameDisplay">User Name</h4>
+                            <p id="userEmailDisplay">user@email.com</p>
+                        </div>
+                    </div>
+                    <div class="dropdown-item" onclick="showProfile()">
+                        <span style="font-size: 1.2rem;">👤</span>
+                        <span>My Profile</span>
+                    </div>
+                    <div class="dropdown-item" onclick="showSavedJobs()">
+                        <span style="font-size: 1.2rem;">❤️</span>
+                        <span>Saved Jobs</span>
+                    </div>
+                    <div class="dropdown-item" onclick="showApplications()">
+                        <span style="font-size: 1.2rem;">📄</span>
+                        <span>My Applications</span>
+                    </div>
+                    <div class="dropdown-item" onclick="showSettings()">
+                        <span style="font-size: 1.2rem;">⚙️</span>
+                        <span>Settings</span>
+                    </div>
+                    <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); margin: 0.5rem 0;"></div>
+                    <div class="dropdown-item" onclick="logout()" style="color: #ef4444;">
+                        <span style="font-size: 1.2rem;">🚪</span>
+                        <span>Logout</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-jobs">
+            <div class="floating-job-card">
+                <div class="floating-job-logo">
+                    <img src="TCS.png" alt="TCS">
+                </div>
+                <div>
+                    <div style="font-weight: 600; font-size: 0.9rem;">Software Engineer</div>
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">TCS</div>
+                </div>
+            </div>
+            <div class="floating-job-card">
+                <div class="floating-job-logo">
+                    <img src="infosys.png" alt="Infosys">
+                </div>
+                <div>
+                    <div style="font-weight: 600; font-size: 0.9rem;">Data Analyst</div>
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">Infosys</div>
+                </div>
+            </div>
+            <div class="floating-job-card">
+                <div class="floating-job-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Wipro_Primary_Logo_Color_RGB.svg" alt="Wipro">
+                </div>
+                <div>
+                    <div style="font-weight: 600; font-size: 0.9rem;">Full Stack Dev</div>
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">Wipro</div>
+                </div>
+            </div>
+            <div class="floating-job-card">
+                <div class="floating-job-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon">
+                </div>
+                <div>
+                    <div style="font-weight: 600; font-size: 0.9rem;">Cloud Engineer</div>
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">Amazon</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <h1>Find Your <span>Dream Job</span><br>in India</h1>
+            <p>Discover top companies, verified job listings across India, and apply instantly. Your career journey starts here.</p>
+            <div class="hero-buttons">
+                <a href="#jobs" class="btn btn-gradient btn-large">Find Jobs</a>
+                <a href="#" class="btn btn-outline btn-large">For Employers</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Bar -->
+    <section class="search-section">
+        <div class="search-container">
+            <form class="search-form">
+                <input type="text" class="search-input" id="searchKeyword" placeholder="Job title, skills, or company">
+                <select class="search-input" id="searchLocation">
+                    <option value="">All Locations</option>
+                    <option value="bengaluru">Bengaluru</option>
+                    <option value="hyderabad">Hyderabad</option>
+                    <option value="pune">Pune</option>
+                    <option value="mumbai">Mumbai</option>
+                    <option value="delhi">Delhi NCR</option>
+                    <option value="chennai">Chennai</option>
+                    <option value="remote">Remote</option>
+                </select>
+                <select class="search-input" id="searchType">
+                    <option value="">Job Type</option>
+                    <option value="full-time">Full-time</option>
+                    <option value="part-time">Part-time</option>
+                    <option value="contract">Contract</option>
+                    <option value="internship">Internship</option>
+                </select>
+                <button type="button" class="btn btn-gradient" onclick="filterJobs()">Search</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Featured Jobs -->
+    <section class="section" id="jobs">
+        <div class="section-header fade-in">
+            <h2>Featured Jobs in India</h2>
+            <p>Explore hand-picked opportunities from top Indian companies</p>
+        </div>
+        <div class="jobs-grid" id="jobsGrid"></div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section">
+        <div class="section-header fade-in">
+            <h2>Why Choose JobSphere India</h2>
+            <p>Everything you need to accelerate your career in India</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card fade-in">
+                <div class="feature-icon">✓</div>
+                <h3>Verified Indian Companies</h3>
+                <p>Every company is thoroughly vetted to ensure legitimacy and quality workplace standards.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">⚡</div>
+                <h3>Fast Hiring Process</h3>
+                <p>Get responses faster with streamlined applications and direct company contact.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">🌍</div>
+                <h3>Remote & Hybrid Options</h3>
+                <p>Discover thousands of remote and hybrid opportunities across India.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">📈</div>
+                <h3>Career Growth Support</h3>
+                <p>Access resources, upskilling programs, and mentorship opportunities.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Companies -->
+    <section class="section" id="companies">
+        <div class="section-header fade-in">
+            <h2>Top Companies Hiring</h2>
+            <p>Trusted by 1000+ companies across India</p>
+        </div>
+        <div class="companies-grid">
+            <div class="company-item fade-in">
+                <img src="TCS.png" alt="TCS">
+            </div>
+            <div class="company-item fade-in">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Infosys_logo.svg" alt="Infosys">
+            </div>
+            <div class="company-item fade-in">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Wipro_Primary_Logo_Color_RGB.svg" alt="Wipro">
+            </div>
+            <div class="company-item fade-in">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon">
+            </div>
+            <div class="company-item fade-in">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google">
+            </div>
+            <div class="company-item fade-in">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft">
+            </div>
+            <div class="company-item fade-in">
+                <img src="Flipkart.png" alt="Flipkart">
+            </div>
+            <div class="company-item fade-in">
+                <img src="Swiggy.png" alt="Swiggy">
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section">
+        <div class="section-header fade-in">
+            <h2>How It Works</h2>
+            <p>Get hired in 4 simple steps</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <h3>Create Your Profile</h3>
+                    <p>Sign up for free and build your professional profile with resume upload and skill listing.</p>
+                </div>
+                <div class="timeline-number">1</div>
+                <div style="flex: 1;"></div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div style="flex: 1;"></div>
+                <div class="timeline-number">2</div>
+                <div class="timeline-content">
+                    <h3>Search & Filter Jobs</h3>
+                    <p>Browse thousands of opportunities tailored to your skills, location, and preferences.</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <h3>Apply Instantly</h3>
+                    <p>Submit your application with one click using your profile. Track status in real-time.</p>
+                </div>
+                <div class="timeline-number">3</div>
+                <div style="flex: 1;"></div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div style="flex: 1;"></div>
+                <div class="timeline-number">4</div>
+                <div class="timeline-content">
+                    <h3>Get Hired</h3>
+                    <p>Connect with employers, attend interviews, and land your dream job in India.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section">
+        <div class="section-header fade-in">
+            <h2>Success Stories</h2>
+            <p>Join thousands of satisfied job seekers across India</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card fade-in">
+                <p class="testimonial-text">"JobSphere helped me land my dream role at a top tech company in Bengaluru. The process was smooth and the opportunities were exactly what I was looking for."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">
+                        <img src="https://i.pravatar.cc/150?img=1" alt="Priya">
+                    </div>
+                    <div class="author-info">
+                        <h4>Priya Sharma</h4>
+                        <p>Software Engineer, Bengaluru</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card fade-in">
+                <p class="testimonial-text">"Within two weeks of signing up, I had multiple interviews lined up with companies I actually wanted to work for. Best job portal in India!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">
+                        <img src="https://i.pravatar.cc/150?img=12" alt="Rahul">
+                    </div>
+                    <div class="author-info">
+                        <h4>Rahul Kumar</h4>
+                        <p>Product Manager, Hyderabad</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card fade-in">
+                <p class="testimonial-text">"As a recent graduate from Mumbai, JobSphere made my job search incredibly easy. The platform is intuitive and the job matches were spot-on."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">
+                        <img src="https://i.pravatar.cc/150?img=5" alt="Ananya">
+                    </div>
+                    <div class="author-info">
+                        <h4>Ananya Patel</h4>
+                        <p>Marketing Specialist, Mumbai</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Ready to Take the Next Step in Your Career?</h2>
+        <p>Join thousands of professionals finding their dream jobs across India every day.</p>
+        <div class="cta-buttons">
+            <a href="#" class="btn btn-white btn-large" onclick="openModal('signup')">Get Started Now</a>
+            <a href="#jobs" class="btn btn-outline-white btn-large">Browse Jobs</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4 class="logo">Dream_Job India</h4>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Your gateway to thousands of career opportunities across India.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon" title="LinkedIn">in</a>
+                    <a href="#" class="social-icon" title="Twitter">tw</a>
+                    <a href="#" class="social-icon" title="Facebook">fb</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#jobs">Browse Jobs</a></li>
+                    <li><a href="#companies">Companies</a></li>
+                    <li><a href="#about">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Career Blog</a></li>
+                    <li><a href="#">Resume Tips</a></li>
+                    <li><a href="#">Interview Prep</a></li>
+                    <li><a href="#">Salary Guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li><a href="mailto:hello@jobsphere.in">Anil@gmail.com</a></li>
+                    <li><a href="tel:+918888888888">+91 88888 88888</a></li>
+                    <li><a href="#">Bengaluru, Karnataka, Hyderabad</a></li>
+                    <li><a href="#">Mumbai, Maharashtra</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Dream_Job India. All rights reserved. Made with ❤️ for Indian job seekers Project_Lab.</p>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeAuthModal()">&times;</button>
+            <h3 id="authTitle">Welcome Back</h3>
+            <p id="authSubtitle">Login to access your account</p>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+                <button class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <form class="auth-form active" id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required placeholder="your.email@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-gradient form-submit">Login</button>
+            </form>
+
+            <!-- Signup Form -->
+            <form class="auth-form" id="signupForm" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="signupName" required placeholder="Priya Sharma">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="signupEmail" required placeholder="your.email@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signupPassword" required placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="signupPhone" required placeholder="+91 98765 43210">
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <select id="signupLocation" required>
+                        <option value="">Select City</option>
+                        <option value="bengaluru">Bengaluru</option>
+                        <option value="hyderabad">Hyderabad</option>
+                        <option value="pune">Pune</option>
+                        <option value="mumbai">Mumbai</option>
+                        <option value="delhi">Delhi NCR</option>
+                        <option value="chennai">Chennai</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-gradient form-submit">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="profile-modal" id="profileModal">
+        <div class="profile-modal-content">
+            <button class="profile-close-btn" onclick="closeProfileModal()">&times;</button>
+            
+            <div class="profile-header">
+                <div class="profile-avatar-large">
+                    <img id="profileAvatarImg" src="" alt="Profile" style="display:none;">
+                    <div class="avatar-initial" id="profileAvatarInitial">U</div>
+                    <input type="file" id="avatarUploadInput" accept="image/*" onchange="handleAvatarUpload(event)">
+                    <button class="avatar-upload-btn" onclick="document.getElementById('avatarUploadInput').click()" title="Change photo">📷</button>
+                </div>
+                <h2 id="profileName">User Name</h2>
+                <p id="profileEmail">user@email.com</p>
+                
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <div class="profile-stat-value" id="appliedCount">12</div>
+                        <div class="profile-stat-label">Applied</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-value" id="savedCount">0</div>
+                        <div class="profile-stat-label">Saved</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-value" id="profileViews">247</div>
+                        <div class="profile-stat-label">Profile Views</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-body">
+                <div class="profile-tabs">
+                    <button class="profile-tab active" data-tab="overview">📋 Overview</button>
+                    <button class="profile-tab" data-tab="experience">💼 Experience</button>
+                    <button class="profile-tab" data-tab="education">🎓 Education</button>
+                    <button class="profile-tab" data-tab="skills">⚡ Skills</button>
+                    <button class="profile-tab" data-tab="resume">📄 Resume</button>
+                    <button class="profile-tab" data-tab="preferences">⚙️ Preferences</button>
+                </div>
+
+                <!-- Overview Tab -->
+                <div class="profile-tab-content active" id="tab-overview">
+                    <div class="profile-section">
+                        <h3 style="display: flex; align-items: center; justify-content: space-between;">
+                            <span style="display: flex; align-items: center; gap: 0.8rem;">
+                                <span>👤</span>
+                                Personal Information
+                            </span>
+                            <button class="profile-edit-btn" onclick="editPersonalInfo()">✏️ Edit</button>
+                        </h3>
+                        <div class="profile-info-grid">
+                            <div class="profile-info-item">
+                                <div class="profile-info-label">Full Name</div>
+                                <div class="profile-info-value" id="infoName">-</div>
+                            </div>
+                            <div class="profile-info-item">
+                                <div class="profile-info-label">Email Address</div>
+                                <div class="profile-info-value" id="infoEmail">-</div>
+                            </div>
+                            <div class="profile-info-item">
+                                <div class="profile-info-label">Phone Number</div>
+                                <div class="profile-info-value" id="infoPhone">-</div>
+                            </div>
+                            <div class="profile-info-item">
+                                <div class="profile-info-label">Location</div>
+                                <div class="profile-info-value" id="infoLocation">-</div>
+                            </div>
+                            <div class="profile-info-item">
+                                <div class="profile-info-label">Date of Birth</div>
+                                <div class="profile-info-value" id="infoDob">-</div>
+                            </div>
+                            <div class="profile-info-item">
+                                <div class="profile-info-label">LinkedIn Profile (or) GitHub</div>
+                                <div class="profile-info-value" id="infoLinkedin">-</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3><span>📝</span> About Me</h3>
+                        <div class="profile-info-item">
+                            <p id="infoAbout" style="line-height: 1.8; color: var(--text-muted);">
+                                Add a brief description about yourself, your career goals, and what you're looking for in your next role.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Tab -->
+                <div class="profile-tab-content" id="tab-experience">
+                    <div class="profile-section">
+                        <h3><span>💼</span> Work Experience</h3>
+                        <div id="experienceList">
+                            <div class="experience-item">
+                                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/99/TCS_Logo.svg" alt="TCS" style="width: 50px; height: 50px; object-fit: contain; background: white; padding: 5px; border-radius: 8px;">
+                                    <div style="flex: 1;">
+                                        <div class="experience-title">Senior Software Developer</div>
+                                        <div class="experience-company">Tata Consultancy Services, Bengaluru</div>
+                                    </div>
+                                </div>
+                                <div class="experience-duration">Jan 2022 - Present · 3 years</div>
+                                <p style="color: var(--text-muted); line-height: 1.7;">
+                                    Leading a team of 5 developers in building scalable web applications. Implemented microservices architecture and improved system performance by 40%. Working with React, Node.js, and AWS cloud services.
+                                </p>
+                            </div>
+                            <div class="experience-item">
+                                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Infosys_logo.svg" alt="Infosys" style="width: 50px; height: 50px; object-fit: contain; background: white; padding: 5px; border-radius: 8px;">
+                                    <div style="flex: 1;">
+                                        <div class="experience-title">Software Developer</div>
+                                        <div class="experience-company">Infosys Limited, Hyderabad</div>
+                                    </div>
+                                </div>
+                                <div class="experience-duration">Jun 2019 - Dec 2021 · 2.5 years</div>
+                                <p style="color: var(--text-muted); line-height: 1.7;">
+                                    Developed full-stack applications using React and Node.js. Collaborated with cross-functional teams to deliver high-quality products. Participated in Agile development processes.
+                                </p>
+                            </div>
+                        </div>
+                        <button class="add-item-btn" onclick="addExperience()">+ Add Experience</button>
+                    </div>
+                </div>
+
+                <!-- Education Tab -->
+                <div class="profile-tab-content" id="tab-education">
+                    <div class="profile-section">
+                        <h3><span>🎓</span> Education</h3>
+                        <div id="educationList">
+                            <div class="education-item">
+                                <div class="experience-title">Bachelor of Technology in Computer Science</div>
+                                <div class="experience-company">Indian Institute of Technology, Mumbai</div>
+                                <div class="experience-duration">2015 - 2019 · CGPA: 8.5/10</div>
+                            </div>
+                            <div class="education-item">
+                                <div class="experience-title">Higher Secondary Education</div>
+                                <div class="experience-company">Delhi Public School, Delhi</div>
+                                <div class="experience-duration">2013 - 2015 · 92%</div>
+                            </div>
+                        </div>
+                        <button class="add-item-btn" onclick="addEducation()">+ Add Education</button>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3><span>🏆</span> Certifications</h3>
+                        <div id="certificationsList">
+                            <div class="skill-tag">AWS Certified Solutions Architect</div>
+                            <div class="skill-tag">Google Cloud Professional</div>
+                            <div class="skill-tag">MongoDB Certified Developer</div>
+                        </div>
+                        <button class="add-item-btn" onclick="addCertification()" style="margin-top: 1rem;">+ Add Certification</button>
+                    </div>
+                </div>
+
+                <!-- Skills Tab -->
+                <div class="profile-tab-content" id="tab-skills">
+                    <div class="profile-section">
+                        <h3><span>⚡</span> Technical Skills</h3>
+                        <div id="skillsList">
+                            <div class="skill-tag">JavaScript</div>
+                            <div class="skill-tag">React.js</div>
+                            <div class="skill-tag">Node.js</div>
+                            <div class="skill-tag">Python</div>
+                            <div class="skill-tag">MongoDB</div>
+                            <div class="skill-tag">PostgreSQL</div>
+                            <div class="skill-tag">AWS</div>
+                            <div class="skill-tag">Docker</div>
+                            <div class="skill-tag">Git</div>
+                            <div class="skill-tag">REST APIs</div>
+                        </div>
+                        <button class="add-item-btn" onclick="addSkill()" style="margin-top: 1rem;">+ Add Skill</button>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3><span>🗣️</span> Languages</h3>
+                        <div class="profile-info-grid">
+                            <div class="profile-info-item">
+                                <div class="profile-info-label">English</div>
+                                <div class="profile-info-value">Fluent</div>
+                            </div>
+                            <div class="profile-info-item">
+                                <div class="profile-info-label">Hindi</div>
+                                <div class="profile-info-value">Native</div>
+                            </div>
+                            <div class="profile-info-item">
+                                <div class="profile-info-label">Telugu</div>
+                                <div class="profile-info-value">Intermediate</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resume Tab -->
+                <div class="profile-tab-content" id="tab-resume">
+                    <div class="profile-section">
+                        <h3><span>📄</span> Resume / CV</h3>
+                        <div class="resume-upload-area" onclick="uploadResume()">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">📎</div>
+                            <h4>Upload Your Resume</h4>
+                            <p style="color: var(--text-muted); margin-top: 0.5rem;">
+                                Click to upload or drag and drop<br>
+                                PDF, DOC, DOCX (Max 10MB)
+                            </p>
+                        </div>
+                        <div class="resume-file">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <span style="font-size: 2rem;">📄</span>
+                                <div>
+                                    <div style="font-weight: 600;">My_Resume_2025.pdf</div>
+                                    <div style="color: var(--text-muted); font-size: 0.85rem;">Uploaded on Jan 3, 2026 · 245 KB</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="profile-edit-btn" onclick="viewResume()">👁️ View</button>
+                                <button class="profile-edit-btn" onclick="deleteResume()" style="background: #ef4444;">🗑️ Delete</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3><span>🔗</span> Portfolio Links</h3>
+                        <div class="profile-info-grid">
+                            <div class="profile-info-item">
+                                <div class="profile-info-label">GitHub</div>
+                                <div class="profile-info-value">github.com/username</div>
+                            </div>
+                            <div class="profile-info-item">
+                                <div class="profile-info-label">Portfolio Website</div>
+                                <div class="profile-info-value">www.myportfolio.com</div>
+                            </div>
+                            <div class="profile-info-item">
+                                <div class="profile-info-label">LinkedIn</div>
+                                <div class="profile-info-value">linkedin.com/in/username</div>
+                            </div>
+                        </div>
+                        <button class="profile-edit-btn" onclick="editLinks()" style="margin-top: 1rem;">✏️ Edit Links</button>
+                    </div>
+                </div>
+
+                <!-- Preferences Tab -->
+                <div class="profile-tab-content" id="tab-preferences">
+                    <div class="profile-section">
+                        <h3><span>💼</span> Job Preferences</h3>
+                        <div class="profile-info-grid">
+                            <div class="profile-info-item">
+                                <div class="profile-info-label">Preferred Job Type</div>
+                                <div class="profile-info-value">Full-time, Remote</div>
+                            </div>
+                            <div class="profile-info-item">
+                                <div class="profile-info-label">Expected Salary</div>
+                                <div class="profile-info-value">₹15-20 LPA</div>
+                            </div>
+                            <div class="profile-info-item">
+                                <div class="profile-info-label">Preferred Locations</div>
+                                <div class="profile-info-value">Bengaluru, Hyderabad, Remote</div>
+                            </div>
+                            <div class="profile-info-item">
+                                <div class="profile-info-label">Notice Period</div>
+                                <div class="profile-info-value">30 days</div>
+                            </div>
+                        </div>
+                        <button class="profile-edit-btn" onclick="editPreferences()" style="margin-top: 1rem;">✏️ Edit Preferences</button>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3><span>🔔</span> Notification Settings</h3>
+                        <div class="preference-toggle">
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 0.3rem;">Email Notifications</div>
+                                <div style="color: var(--text-muted); font-size: 0.9rem;">Receive job alerts via email</div>
+                            </div>
+                            <div class="toggle-switch active" onclick="toggleSetting(this)"></div>
+                        </div>
+                        <div class="preference-toggle">
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 0.3rem;">Application Updates</div>
+                                <div style="color: var(--text-muted); font-size: 0.9rem;">Get notified about application status</div>
+                            </div>
+                            <div class="toggle-switch active" onclick="toggleSetting(this)"></div>
+                        </div>
+                        <div class="preference-toggle">
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 0.3rem;">Profile Visibility</div>
+                                <div style="color: var(--text-muted); font-size: 0.9rem;">Allow recruiters to find your profile</div>
+                            </div>
+                            <div class="toggle-switch active" onclick="toggleSetting(this)"></div>
+                        </div>
+                        <div class="preference-toggle">
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 0.3rem;">Weekly Job Digest</div>
+                                <div style="color: var(--text-muted); font-size: 0.9rem;">Receive curated job recommendations</div>
+                            </div>
+                            <div class="toggle-switch" onclick="toggleSetting(this)"></div>
+                        </div>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3><span>🔒</span> Privacy & Security</h3>
+                        <button class="profile-edit-btn" onclick="changePassword()">🔑 Change Password</button>
+                        <button class="profile-edit-btn" onclick="downloadData()" style="margin-left: 1rem;">📥 Download My Data</button>
+                        <button class="profile-edit-btn" onclick="deleteAccount()" style="margin-left: 1rem; background: #ef4444;">🗑️ Delete Account</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Job Detail Modal -->
+    <div class="job-detail-modal" id="jobDetailModal">
+        <div class="job-detail-content">
+            <button class="job-detail-close" onclick="closeJobDetail()">&times;</button>
+            
+            <div class="job-detail-header">
+                <div class="job-detail-logo" id="detailLogo"></div>
+                <div class="job-detail-info">
+                    <h2 id="detailTitle"></h2>
+                    <p class="job-detail-company" id="detailCompany"></p>
+                    <div class="job-detail-meta" id="detailMeta"></div>
+                </div>
+            </div>
+
+            <div class="job-detail-section">
+                <h3>Job Description</h3>
+                <p id="detailDescription"></p>
+            </div>
+
+            <div class="job-detail-section">
+                <h3>Key Responsibilities</h3>
+                <ul id="detailResponsibilities"></ul>
+            </div>
+
+            <div class="job-detail-section">
+                <h3>Required Skills & Qualifications</h3>
+                <ul id="detailSkills"></ul>
+            </div>
+
+            <div class="job-detail-section">
+                <h3>What We Offer</h3>
+                <ul id="detailBenefits"></ul>
+            </div>
+
+            <div class="job-detail-actions">
+                <button class="btn btn-gradient btn-large" style="flex: 1;" onclick="applyToJob()">Apply Now</button>
+                <button class="btn btn-outline btn-large" onclick="saveJobFromDetail()">Save Job</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
